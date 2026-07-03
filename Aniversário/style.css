@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+}
+
+.tela{
+    width:100vw;
+    height:100vh;
+
+    background-image:url("gifs/estrelado.gif.gif");
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.caixa-dialogo{
+    width: 480px;
+    max-width: 90%;
+
+    background: #ffffff;
+
+    /* efeito “pixelado” nas bordas */
+    border: 4px solid black;
+    box-shadow:
+        4px 0 0 0 black,
+        -4px 0 0 0 black,
+        0 4px 0 0 black,
+        0 -4px 0 0 black;
+
+    padding: 25px;
+
+    text-align: center;
+
+    image-rendering: pixelated;
+}
+.caixa-dialogo p{
+    font-family: 'VT323', monospace;
+    font-size: 28px;
+    color: black;
+    text-align: center;
+    line-height: 1.4;
+}
+.caixa-dialogo button{
+    margin-top: 20px;
+
+    padding: 12px 28px;
+
+    background: #A47DAB;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+.caixa-dialogo button:hover{
+    transform: scale(1.05);
+    background: #8f6b96;
+}
+.escondido{
+    display: none;
+}
+#botao-musica{
+    width: 70px;
+    height: 70px;
+
+    background: white;
+
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 30px;
+
+    cursor: pointer;
+
+    /* círculo */
+    border-radius: 50%;
+
+    /* borda pixelada */
+    border: 4px solid black;
+    box-shadow:
+        4px 0 0 0 black,
+        -4px 0 0 0 black,
+        0 4px 0 0 black,
+        0 -4px 0 0 black;
+
+    /* efeito retrô */
+    image-rendering: pixelated;
+
+    transition: 0.2s;
+}
+
+#botao-musica:hover{
+    transform: translateX(-50%) scale(1.1);
+}
+.tela{
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("gifs/estrelado.gif.gif");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 1;
+    transition: opacity 0.6s ease;
+
+    pointer-events: all;
+}
+
+.escondido{
+    opacity: 0;
+    pointer-events: none;
+}
+#tela3{
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+
+    background-image: url("gifs/gramado.gif.gif");
+    background-size: cover;
+    background-position: center;
+
+    overflow: hidden;
+}
+
+
+
+.npc{
+    position: absolute;
+    bottom: 5px;
+    left: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#personagem{
+    width: 280px;
+    position: absolute;
+    bottom: 5px;
+
+    left: 20px;   /* 👈 agora ele é controlado por JS */
+}
+
+
+
+.nome-personagem{
+    font-family: 'VT323', monospace;
+    font-size: 18px;
+
+    color: white;
+    background: rgba(0,0,0,0.7);
+
+    padding: 4px 10px;
+    border-radius: 6px;
+
+    margin-bottom: 6px;
+
+    position: relative;
+}
+
+.nome-personagem::after{
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: -6px;
+
+    width: 0;
+    height: 0;
+
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid rgba(0,0,0,0.7);
+}
+
+#carta{
+    width: 200px;
+    height: auto;
+
+    position: absolute;
+    bottom: 5px;
+    right: 50px;
+}
+
+.andando{
+    animation: andar 3s linear forwards;
+}
+
+@keyframes andar{
+    from{
+        left: 50px;
+    }
+    to{
+        left: calc(100vw - 150px);
+    }
+}
+
+:root{
+    --chao: 5px;
+}
+
+#carta-final{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+
+    width: 360px;
+    height: 520px;
+
+    background: #FDFBD4;
+
+    border: 4px solid black;
+    box-shadow:
+        4px 0 0 0 black,
+        -4px 0 0 0 black,
+        0 4px 0 0 black,
+        0 -4px 0 0 black;
+
+    padding: 20px;
+
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    color: black;
+
+    text-align: left;
+
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+#carta-final.mostrar{
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+
